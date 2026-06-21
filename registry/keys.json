@@ -1,0 +1,24 @@
+{
+  "_doc": "Canonical inventory. Vault schema is <service>/<scope>. `env` is an OPTIONAL explicit override; when absent, resolveSecret() derives the env var by convention. `surfaces` lists which hydration targets consume this key. Phase 1 fills this out from the full Keychain+chat sweep.",
+  "schema": "<service>/<scope>",
+
+  "services": {
+    "anthropic":      { "scopes": { "default": { "surfaces": ["env"],        "rotation": "programmatic" } } },
+    "openai":         { "scopes": { "default": { "surfaces": ["env"],        "rotation": "programmatic" } } },
+    "perplexity":     { "scopes": { "default": { "surfaces": ["env"],        "rotation": "programmatic" } } },
+
+    "twelvelabs":     { "scopes": { "default": { "surfaces": ["env", "mcp"], "rotation": "manual", "mcpHeader": "x-api-key" } } },
+    "stape":          { "scopes": { "sgtm":    { "surfaces": ["env", "mcp"], "rotation": "manual", "mcpHeader": "x-api-key", "env": "STAPE_SGTM_KEY" } } },
+    "scrapecreators": { "scopes": { "default": { "surfaces": ["env"],        "rotation": "manual" } } },
+
+    "stripe":         { "scopes": { "default": { "surfaces": ["env", "cf"],  "rotation": "manual", "env": "STRIPE_SECRET_KEY" } } },
+
+    "cloudflare":     { "scopes": { "deploy":  { "surfaces": ["env", "cf"],  "rotation": "manual", "env": "CLOUDFLARE_API_TOKEN" } } }
+  },
+
+  "projects": {
+    "mart":   { "needs": ["twelvelabs/default", "stripe/default", "cloudflare/deploy"], "cf": true },
+    "hub":    { "needs": ["anthropic/default", "openai/default", "cloudflare/deploy"],  "cf": true },
+    "visual": { "needs": ["twelvelabs/default", "anthropic/default", "cloudflare/deploy"], "cf": true }
+  }
+}

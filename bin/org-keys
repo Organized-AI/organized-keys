@@ -1,0 +1,8 @@
+#!/usr/bin/env node
+// org-keys — secrets backbone CLI entrypoint.
+import { main } from '../src/cli.mjs';
+
+main(process.argv.slice(2)).catch((err) => {
+  console.error(`\n  ✗ ${err.message}\n`);
+  process.exit(1);
+});

@@ -1,0 +1,45 @@
+# ============================================================
+#  organized-keys — secrets must NEVER land in git.
+#  This tool exists to kill leaked-key problems; the repo
+#  itself holds ZERO plaintext secrets. Templates only.
+# ============================================================
+
+# Environment / hydrated secrets (the whole point — these are generated, never committed)
+.env
+.env.*
+*.env
+!.env.example          # the EMPTY template is the only env file allowed
+
+# Vault local caches / sessions
+.infisical-token
+infisical-secrets.json
+.op-session*
+.doppler/
+
+# Generic secret patterns
+secrets.json
+credentials.json
+api-keys.json
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+service-account*.json
+
+# Cloud provider creds
+.aws/
+.gcp/
+.azure/
+
+# Node
+node_modules/
+npm-debug.log*
+dist/
+build/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+*.swp

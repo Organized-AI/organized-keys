@@ -1,0 +1,19 @@
+{
+  "name": "@organized-ai/organized-keys",
+  "version": "0.1.0",
+  "description": "One source of truth for every API key, hydrated into every surface. Infisical-backed secrets backbone for Claude Code, MCP connectors, and Cloudflare Workers.",
+  "type": "module",
+  "bin": {
+    "org-keys": "bin/org-keys"
+  },
+  "scripts": {
+    "start": "node bin/org-keys",
+    "status": "node bin/org-keys status",
+    "test": "node --test tests/"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": ["secrets", "infisical", "claude-code", "mcp", "cloudflare", "organized-ai"],
+  "license": "MIT"
+}

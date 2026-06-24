@@ -7,7 +7,8 @@
     "openai":         { "scopes": { "default": { "surfaces": ["env"],        "rotation": "programmatic" } } },
     "perplexity":     { "scopes": { "default": { "surfaces": ["env"],        "rotation": "programmatic" } } },
 
-    "twelvelabs":     { "scopes": { "default": { "surfaces": ["env", "mcp"], "rotation": "manual", "mcpHeader": "x-api-key" } } },
+    "twelvelabs":     { "scopes": { "default": { "surfaces": ["env", "mcp", "cf"], "rotation": "manual", "mcpHeader": "x-api-key", "deployedTo": ["organized-twelvelabs"], "note": "sealed in organized-twelvelabs gateway Worker; rotate via wrangler. Exposed in chat 2026-06-21 — ROTATE." } } },
+    "gateway":        { "scopes": { "twelvelabs": { "surfaces": ["env"], "rotation": "manual", "env": "GATEWAY_TOKEN", "note": "client bearer token for organized-twelvelabs; local cache in organized-twelvelabs/.dev.vars" } } },
     "stape":          { "scopes": { "sgtm":    { "surfaces": ["env", "mcp"], "rotation": "manual", "mcpHeader": "x-api-key", "env": "STAPE_SGTM_KEY" } } },
     "scrapecreators": { "scopes": { "default": { "surfaces": ["env"],        "rotation": "manual" } } },
 

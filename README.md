@@ -58,3 +58,7 @@ infisical login
 
 See [`ARCHITECTURE/system-design.md`](ARCHITECTURE/system-design.md) and
 [`PLANNING/phases.md`](PLANNING/phases.md).
+
+---
+
+Maintained by Jordaaan Hill ([LinkedIn](https://www.linkedin.com/in/jordaaanhill)).
